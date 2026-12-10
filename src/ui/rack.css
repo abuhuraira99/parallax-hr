@@ -92,12 +92,12 @@
   position: absolute;
   width: 46%;
   min-width: 60px;
-  height: 40px;
+  height: 36px;
   border: 0;
   text-align: left;
   cursor: pointer;
   font: inherit;
-  padding: 6px 7px;
+  padding: 4px 6px;
   transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), left 0.35s var(--ease-out);
   will-change: top;
 }
@@ -112,6 +112,14 @@
 }
 .rack__face {
   display: grid;
+}
+.rack__card .tcard__name,
+.rack__ghost .tcard__name {
+  font-size: 0.86rem;
+  margin-top: 2px;
+}
+.rack__card .tcard__meta {
+  font-size: 0.65rem;
 }
 .rack__face .tcard__meta {
   display: flex;
@@ -144,7 +152,7 @@
   position: absolute;
   width: 46%;
   min-width: 60px;
-  height: 40px;
+  height: 36px;
   opacity: 0.5;
   pointer-events: none;
   padding: 6px 8px;
@@ -273,16 +281,12 @@
   background: var(--ink);
 }
 
-/* phones: the decision column stays pinned in view while raters scroll under it */
+/* phones: the decision column moves to the front of the rack instead of floating over cards */
 @media (max-width: 700px) {
   .rack__col--decision {
-    position: sticky;
-    right: 0;
-    z-index: 50;
+    order: -1;
+    position: static;
     min-width: 112px;
-    background: var(--steel-hi);
-    box-shadow: -10px 0 14px -10px rgba(27, 29, 28, 0.35);
-    padding-left: 6px;
   }
   .rack__decision .big-num {
     font-size: 2.4rem;

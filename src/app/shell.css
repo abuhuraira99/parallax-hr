@@ -152,9 +152,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0;
-  background: var(--steel-hi);
   border-radius: var(--r-plate);
-  box-shadow: var(--lift-1);
 }
 .stat {
   padding: var(--s4) var(--s5);

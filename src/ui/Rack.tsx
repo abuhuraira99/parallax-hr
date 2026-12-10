@@ -63,12 +63,12 @@ export function Rack({
       .map((c) => ({ c, y: y(lerp(c.raw, c.cal, et)) }))
       .sort((a, b) => a.y - b.y)
       .forEach(({ c, y: cy }) => {
-        let lane = placed.findIndex((l) => l.every((p) => Math.abs(p.y - cy) >= 42));
+        let lane = placed.findIndex((l) => l.every((p) => Math.abs(p.y - cy) >= 37));
         let dy = 0;
         if (lane === -1) {
           lane = placed[0].length <= placed[1].length ? 0 : 1;
           const last = Math.max(...placed[lane].map((p) => p.y));
-          dy = Math.max(0, last + 22 - cy);
+          dy = Math.max(0, last + 38 - cy);
         }
         placed[lane].push({ y: cy + dy });
         out.set(c.id, { lane, dy });
