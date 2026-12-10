@@ -191,3 +191,19 @@
     justify-self: end;
   }
 }
+.login__cardfoot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(27, 29, 28, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.login__cardfoot .hand {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.login__card {
+  grid-template-rows: auto auto 1fr;
+}

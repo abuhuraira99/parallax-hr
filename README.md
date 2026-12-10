@@ -6,7 +6,9 @@
 
 Decision integrity for people teams. Parallax measures the managers who rate people, removes each one's rating habits, and leaves the final call to a person.
 
-[![Live demo](https://img.shields.io/badge/live%20demo-parallax--hr-d7263d?style=flat-square)](https://parallax-hr.workers.dev)
+Live demo: https://parallax-hr.iamabuhuraira7.workers.dev
+
+[![Live demo](https://img.shields.io/badge/live%20demo-parallax--hr-d7263d?style=flat-square)](https://parallax-hr.iamabuhuraira7.workers.dev)
 ![React](https://img.shields.io/badge/React-19-1b1d1c?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-1b1d1c?style=flat-square&logo=typescript)
 ![Vite](https://img.shields.io/badge/Vite-8-1b1d1c?style=flat-square&logo=vite)
@@ -174,7 +176,7 @@ Sign in from the login page by choosing a role card. The demo password is `paral
 
 ### Deploying
 
-The repo is connected to Cloudflare Workers Builds. Every push to `main` runs `npm run build` and `npx wrangler deploy`. The Worker configuration in [`wrangler.jsonc`](wrangler.jsonc) serves `dist/` and falls back to `index.html` for client-side routes. Rolling back means redeploying an earlier build from the Cloudflare dashboard or reverting the commit.
+The app runs on Cloudflare Workers. `npm run deploy` builds the app and publishes it with Wrangler. The Worker configuration in [`wrangler.jsonc`](wrangler.jsonc) serves `dist/` and falls back to `index.html` for client-side routes. Rolling back means redeploying an earlier build from the Cloudflare dashboard or reverting the commit.
 
 ## Project structure
 

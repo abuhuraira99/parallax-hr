@@ -14,6 +14,12 @@ const ROLE_META: Record<Role, { title: string; stock: string; blurb: string; hom
   candidate: { title: 'Candidate', stock: 'stock-sales', blurb: 'Your application, what is assessed, interview slots, your data choices.', home: '/candidate' },
 };
 const ROLES: Role[] = ['hr', 'manager', 'employee', 'candidate'];
+const CARD_FOOT: Record<Role, { as: string; screens: number }> = {
+  hr: { as: 'Zara Ahmed', screens: 13 },
+  manager: { as: 'Hamza Qureshi', screens: 6 },
+  employee: { as: 'Mehwish Arif', screens: 4 },
+  candidate: { as: 'Komal Asif', screens: 3 },
+};
 
 const email = (name: string) => `${name.toLowerCase().replace(/[^a-z ]/g, '').split(' ').join('.')}@northwindloom.pk`;
 
@@ -99,6 +105,10 @@ export default function Login() {
               >
                 <span className="display login__cardtitle">{ROLE_META[r].title}</span>
                 <span className="small login__cardblurb">{ROLE_META[r].blurb}</span>
+                <span className="login__cardfoot">
+                  <span className="hand">as {CARD_FOOT[r].as}</span>
+                  <span className="xs num">{CARD_FOOT[r].screens} screens</span>
+                </span>
               </button>
             );
           })}
