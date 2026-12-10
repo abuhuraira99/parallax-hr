@@ -1,0 +1,193 @@
+.login {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.login__top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 0;
+}
+.login__back {
+  justify-self: start;
+}
+.login__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.login__brand .display {
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+.login__org {
+  justify-self: end;
+  color: var(--ink-2);
+  font-size: 1.05rem;
+}
+
+.login__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  grid-template-areas:
+    'copy copy'
+    'fan form';
+  gap: var(--s6) var(--s7);
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  align-content: center;
+  padding: var(--s6) 0;
+}
+.login__copy {
+  grid-area: copy;
+}
+.login__h1 {
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+}
+.login__lede {
+  margin-top: var(--s3);
+  font-size: var(--t-lg);
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+/* fanned role cards */
+.login__fan {
+  grid-area: fan;
+  position: relative;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  align-content: start;
+}
+.login:not(:has(.login__form)) .login__main {
+  grid-template-areas:
+    'copy copy'
+    'fan fan';
+}
+.login:not(:has(.login__form)) .login__fan {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.login__card {
+  display: grid;
+  align-content: start;
+  gap: var(--s2);
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  padding: 26px 20px 22px;
+  min-height: 170px;
+  transform: rotate(calc((var(--i) - 1.5) * 1.6deg)) translateY(calc(var(--i) * 4px));
+  transition: transform 0.45s var(--ease-slide), box-shadow 0.3s var(--ease-out), opacity 0.3s;
+}
+.login:not(:has(.login__form)) .login__card {
+  min-height: 250px;
+}
+.login__card:hover {
+  transform: rotate(0deg) translateY(-8px);
+  box-shadow: var(--lift-3);
+}
+.login__fan.has-pick .login__card:not(.is-active) {
+  opacity: 0.72;
+}
+.login__card.is-active {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: var(--lift-3);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  opacity: 1;
+}
+.login__cardtitle {
+  font-size: 2rem;
+}
+.login__cardblurb {
+  color: rgba(27, 29, 28, 0.85);
+}
+
+/* form plate */
+.login__form {
+  grid-area: form;
+  align-self: start;
+  overflow: hidden;
+  animation: form-in 0.5s var(--ease-slide);
+}
+@keyframes form-in {
+  from {
+    transform: translateY(18px) rotate(1deg);
+    opacity: 0;
+  }
+}
+.login__strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0;
+}
+.login__strip .display {
+  font-size: 1.4rem;
+}
+.login__fields {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+}
+.login__pw {
+  position: relative;
+  display: block;
+}
+.login__pw .input {
+  padding-right: 44px;
+}
+.login__eye {
+  position: absolute;
+  right: 4px;
+  top: 5px;
+}
+.login__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.login__submit {
+  width: 100%;
+  margin-top: var(--s2);
+}
+.login__foot {
+  text-align: center;
+  padding: var(--s4) 0;
+}
+
+@media (max-width: 900px) {
+  .login__main,
+  .login:not(:has(.login__form)) .login__main {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'copy' 'fan' 'form';
+  }
+  .login:not(:has(.login__form)) .login__fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .login__fan {
+    min-height: 0;
+  }
+  .login__org {
+    display: none;
+  }
+  .login__card,
+  .login:not(:has(.login__form)) .login__card {
+    min-height: 140px;
+  }
+}
+@media (max-width: 520px) {
+  .login__top {
+    grid-template-columns: auto 1fr;
+  }
+  .login__brand {
+    justify-self: end;
+  }
+}
