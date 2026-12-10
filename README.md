@@ -147,7 +147,7 @@ Other planted stories: a 16.7% gender pay gap among account executives, two peop
 | Type | Big Shoulders Display, Archivo, Kalam (self-hosted via Fontsource) | Rack labels, interface text, marker handwriting |
 | Icons | Lucide | One consistent stroke set |
 | State | `useSyncExternalStore` store persisted to localStorage | No backend needed for the demo; resettable |
-| Hosting | Cloudflare Workers static assets | Global edge, SPA routing, deploys from GitHub on every push |
+| Hosting | Cloudflare Workers static assets with Workers Builds | Global edge, SPA routing, deploys from GitHub on every push |
 
 ## Design
 
@@ -171,12 +171,11 @@ Sign in from the login page by choosing a role card. The demo password is `paral
 | `npm run dev` | Start the Vite dev server |
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Serve the production build locally |
-| `npm run deploy` | Build and deploy with Wrangler |
 | `npm run typecheck` | Run the TypeScript compiler only |
 
 ### Deploying
 
-The app runs on Cloudflare Workers. `npm run deploy` builds the app and publishes it with Wrangler. The Worker configuration in [`wrangler.jsonc`](wrangler.jsonc) serves `dist/` and falls back to `index.html` for client-side routes. Rolling back means redeploying an earlier build from the Cloudflare dashboard or reverting the commit.
+The repo is connected to Cloudflare Workers Builds. Every push to `main` runs `npm run build` and then `npx wrangler deploy` on Cloudflare, so the live site always matches the latest commit. Pull requests and other branches get their own preview builds. The Worker configuration in [`wrangler.jsonc`](wrangler.jsonc) serves `dist/` and falls back to `index.html` for client-side routes. Rolling back means redeploying an earlier build from the Cloudflare dashboard or reverting the commit.
 
 ## Project structure
 
