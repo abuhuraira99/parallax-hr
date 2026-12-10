@@ -1,0 +1,80 @@
+/* Parallax design tokens — the T-card planning board.
+   Ground is powder-coated rack steel; colour lives on the cards; red marker is reserved for
+   bias flags and the human decision. */
+
+:root {
+  /* steel */
+  --steel: #d9dbd5;
+  --steel-hi: #e6e8e2;
+  --steel-2: #cdd0c9;
+  --steel-3: #bfc3bb;
+  --steel-lo: #a9aea6;
+  --rail: #2a2d2b;
+  --rail-2: #3a3e3b;
+
+  /* ink */
+  --ink: #1b1d1c;
+  --ink-2: #434844;
+  --ink-3: #5b615c;
+  --paper: #f7f6f1;
+  --paper-2: #efeee7;
+
+  /* marker */
+  --red: #d7263d;
+  --red-ink: #a8152b;
+  --red-wash: #f6d3d6;
+  --green-ink: #1f6b46;
+  --green-wash: #cfe9db;
+  --amber-ink: #8a5a00;
+
+  /* card stock by department */
+  --c-eng: #8ec3e6;
+  --c-design: #f2a7b8;
+  --c-sales: #f4d35e;
+  --c-ops: #8fd1b0;
+  --c-finance: #f6b98a;
+  --c-people: #c7b5e8;
+  --c-cand: #f7f6f1;
+
+  /* type */
+  --f-display: 'Big Shoulders Display Variable', 'Archivo Variable', sans-serif;
+  --f-ui: 'Archivo Variable', system-ui, sans-serif;
+  --f-hand: 'Kalam', 'Archivo Variable', cursive;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-md: 0.9375rem;
+  --t-lg: 1.125rem;
+  --t-xl: 1.5rem;
+  --t-2xl: 2.25rem;
+  --t-3xl: clamp(2.6rem, 4.6vw, 4.6rem);
+
+  /* space (4px base) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --s9: 112px;
+
+  /* depth: offset + soft blur, like a card standing off steel */
+  --lift-1: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 1px 1px rgba(27, 29, 28, 0.18), 0 2px 5px rgba(27, 29, 28, 0.12);
+  --lift-2: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 3px 6px rgba(27, 29, 28, 0.18), 0 10px 22px rgba(27, 29, 28, 0.14);
+  --lift-3: 0 6px 14px rgba(27, 29, 28, 0.22), 0 24px 48px rgba(27, 29, 28, 0.2);
+  --groove: inset 0 2px 3px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+
+  --r-card: 3px;
+  --r-plate: 6px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease-slide: linear;
+  }
+}
