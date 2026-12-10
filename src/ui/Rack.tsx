@@ -53,24 +53,25 @@ export function Rack({
   const et = ease(t);
   const ncols = cols.length + (decision ? 1 : 0);
 
-  // Greedy lanes: each card takes the lane where its nearest neighbour (by raw score) is farthest away.
-  const laneOf = (cards: RackCard[]) => {
-    const lanes: number[][] = [[], [], [], []];
-    const out = new Map<string, number>();
-    [...cards]
-      .sort((a, b) => b.raw - a.raw)
-      .forEach((c) => {
-        let best = 0;
-        let bestGap = -1;
-        lanes.forEach((l, i) => {
-          const gap = l.length ? Math.min(...l.map((v) => Math.abs(v - c.raw))) : 9;
-          if (gap > bestGap + 0.001) {
-            bestGap = gap;
-            best = i;
-          }
-        });
-        lanes[best].push(c.raw);
-        out.set(c.id, best);
+  // Two lanes that never overlap sideways. Cards take a lane by where they are right now;
+  // when both lanes are taken at that height, the card fans 22px below the one it meets.
+  const LANE_LEFT = ["3%", "51%"];
+  const layout = (cards: RackCard[]) => {
+    const placed: { y: number }[][] = [[], []];
+    const out = new Map<string, { lane: number; dy: number }>();
+    cards
+      .map((c) => ({ c, y: y(lerp(c.raw, c.cal, et)) }))
+      .sort((a, b) => a.y - b.y)
+      .forEach(({ c, y: cy }) => {
+        let lane = placed.findIndex((l) => l.every((p) => Math.abs(p.y - cy) >= 42));
+        let dy = 0;
+        if (lane === -1) {
+          lane = placed[0].length <= placed[1].length ? 0 : 1;
+          const last = Math.max(...placed[lane].map((p) => p.y));
+          dy = Math.max(0, last + 22 - cy);
+        }
+        placed[lane].push({ y: cy + dy });
+        out.set(c.id, { lane, dy });
       });
     return out;
   };
@@ -84,7 +85,7 @@ export function Rack({
           </div>
         ))}
       </div>
-      <div className="rack__cols" role="list" style={{ minWidth: ncols * 150 + (ncols - 1) * 10 }}>
+      <div className="rack__cols" role="list" style={{ minWidth: ncols * 134 + (ncols - 1) * 10 }}>
         {cols.map((col) => (
           <div key={col.id} className="rack__col" role="listitem" aria-label={`${col.label} ratings`}>
             <div className="rack__label">
@@ -95,29 +96,30 @@ export function Rack({
               {[5, 4, 3, 2, 1].map((v) => (
                 <div key={v} className="rail rack__rail" style={{ top: y(v) + 14 }} />
               ))}
-              {(() => { const lanes = laneOf(col.cards); return col.cards.map((c) => {
+              {(() => { const lanes = layout(col.cards); return col.cards.map((c, i) => {
                 const v = lerp(c.raw, c.cal, et);
-                const lane = lanes.get(c.id) ?? 0;
+                const { lane, dy } = lanes.get(c.id) ?? { lane: 0, dy: 0 };
+                const left = LANE_LEFT[lane];
                 const moved = Math.abs(c.cal - c.raw) >= 0.45;
                 const isFlipped = flip && flipped === c.id;
                 return (
                   <div key={c.id}>
                     {t < 0.999 && moved && (
-                      <div className="rack__ghost tcard tcard--ghost" style={{ top: y(c.cal) - 18, left: `${4 + lane * 17}%` }} aria-hidden>
+                      <div className="rack__ghost tcard tcard--ghost" style={{ top: y(c.cal) - 18, left }} aria-hidden>
                         <div className="tcard__name">{c.name}</div>
                       </div>
                     )}
                     {t > 0.02 && moved && (
                       <div
                         className="rack__trail"
-                        style={{ left: `calc(${4 + lane * 17}% + 14px)`, top: Math.min(y(c.raw), y(v)), height: Math.abs(y(v) - y(c.raw)) }}
+                        style={{ left: `calc(${left} + 14px)`, top: Math.min(y(c.raw), y(v)), height: Math.abs(y(v) - y(c.raw)) }}
                         aria-hidden
                       />
                     )}
                     <button
                       type="button"
                       className={`tcard rack__card ${stockClass(c.dept)} ${selected === c.id ? 'is-selected' : ''} ${isFlipped ? 'is-flipped' : ''}`}
-                      style={{ top: y(v) - 18, left: `${4 + lane * 17}%`, zIndex: 2 + lane + (selected === c.id ? 10 : 0) }}
+                      style={{ top: y(v) - 18 + dy, left, zIndex: 2 + i + (selected === c.id ? 30 : 0) }}
                       onClick={() => {
                         if (flip) setFlipped(isFlipped ? null : c.id);
                         onCardClick?.(c, col);

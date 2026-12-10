@@ -71,7 +71,7 @@ export default function Shell({ role }: { role: Role }) {
       </aside>
       <div className="shell__main">
         <div className="shell__bar">
-          <span className="label-caps">H2 2026 cycle</span>
+          <span className="xs muted">Northwind Loom · H2 2026 appraisal cycle</span>
           <span className="xs muted">Today in the demo: {fmtDate(DEMO_TODAY)} · synthetic data</span>
         </div>
         <main className="shell__content">

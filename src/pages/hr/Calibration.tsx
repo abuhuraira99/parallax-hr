@@ -123,7 +123,7 @@ export default function Calibration() {
                   <th>Rater</th>
                   <th className="r">Raw</th>
                   <th className="r">Calibrated</th>
-                  <th>Main reason</th>
+                  <th className="cal-hide-sm">Main reason</th>
                 </tr>
               </thead>
               <tbody>
@@ -135,7 +135,7 @@ export default function Calibration() {
                       <td>{firstName(person(db, c.raterId)!.name)}</td>
                       <td className="r num">{c.raw.toFixed(2)}</td>
                       <td className={`r num bold ${c.delta > 0 ? 'green' : 'red'}`}>{c.calibrated.toFixed(2)}</td>
-                      <td className="xs muted">{c.why[0] ?? 'Peer and evidence disagree'}</td>
+                      <td className="xs muted cal-hide-sm">{c.why[0] ?? 'Peer and evidence disagree'}</td>
                     </tr>
                   ))}
               </tbody>

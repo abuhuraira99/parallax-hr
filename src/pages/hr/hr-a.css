@@ -752,3 +752,8 @@
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 600px) {
+  .ov-hire {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

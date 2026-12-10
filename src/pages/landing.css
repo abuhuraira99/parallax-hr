@@ -35,18 +35,31 @@
   gap: 4px;
   margin-left: auto;
 }
+/* nav as rack label tape: the same tabs that head each rater column */
+.lp-nav {
+  gap: 8px;
+}
 .lp-nav a {
   text-decoration: none;
-  font-size: var(--t-sm);
-  font-weight: 600;
-  padding: 7px 12px;
-  border-radius: 3px;
-  color: var(--ink-2);
-  transition: background 0.15s, color 0.15s;
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 6px 9px 5px;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--steel-hi);
+  box-shadow: var(--lift-1);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.3s var(--ease-slide), box-shadow 0.2s;
 }
+.lp-nav a:nth-child(2) { --tilt: -1deg; }
+.lp-nav a:nth-child(3) { --tilt: 0.8deg; }
 .lp-nav a:hover {
-  background: rgba(27, 29, 28, 0.07);
-  color: var(--ink);
+  transform: translateY(-2px) rotate(0deg);
+  box-shadow: var(--lift-2);
 }
 
 /* ---------- hero plate ---------- */
@@ -89,7 +102,7 @@
   letter-spacing: 0.005em;
 }
 .lp-h1__red {
-  color: #ff5a6e;
+  color: var(--c-sales);
 }
 .lp-lede {
   margin-top: var(--s4);

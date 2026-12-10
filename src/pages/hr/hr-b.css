@@ -211,7 +211,7 @@
 }
 .tw-range input[type='range'] {
   width: 100%;
-  accent-color: var(--red);
+  accent-color: var(--ink);
 }
 .tw-toggle {
   display: flex;
@@ -284,6 +284,7 @@
 }
 .tw-team {
   display: grid;
+  align-content: start;
   gap: 6px;
   padding: 10px;
   border-radius: 4px;

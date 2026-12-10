@@ -152,7 +152,7 @@ export default function Twin() {
                     <div className={`tcard ${stockClass(m.dept)}`}>
                       <span className="tcard__name">{m.name}</span>
                       <span className="tcard__meta">
-                        {team.length} reports {atRisk ? `· ${atRisk} at risk` : ''}
+                        {team.length} {team.length === 1 ? 'report' : 'reports'} {atRisk ? `· ${atRisk} at risk` : ''}
                       </span>
                     </div>
                     {team.map((t) => {

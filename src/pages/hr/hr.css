@@ -129,3 +129,11 @@
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 600px) {
+  .cal-hide-sm {
+    display: none;
+  }
+  .plate__body > .table:has(.cal-hide-sm) {
+    min-width: 0;
+  }
+}

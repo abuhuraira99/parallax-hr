@@ -382,7 +382,8 @@ export function simulate(db: DB, s: SimInput) {
   const needs = trainingNeeds(db);
   const gapTotal = needs.reduce((a, n) => a + n.total, 0);
   const coverage = clamp(1 - gapTotal / (db.people.length * 3) + s.trainingHours / 60, 0, 1);
-  const cost = budget + s.trainingHours * 4 * db.people.length * 2500 + (s.stayConversations ? db.people.length * 4 * 6000 : 0);
+  // Monthly cost: equity budget is a share of monthly payroll; training hours are per quarter, so a third lands each month.
+  const cost = budget + (s.trainingHours / 3) * db.people.length * 2500 + (s.stayConversations ? db.people.length * 1500 : 0);
   return {
     misplaced,
     gapAfter,

@@ -27,13 +27,20 @@
 .rack__cols {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(150px, 1fr);
+  grid-auto-columns: minmax(134px, 1fr);
   gap: 10px;
   
 }
 
 .rack__col {
-  min-width: 150px;
+  min-width: 134px;
+}
+/* the decision column stays in view whenever the rack scrolls */
+.rack__col--decision {
+  position: sticky;
+  right: 0;
+  z-index: 50;
+  background: var(--steel-hi);
 }
 .rack__label {
   height: 58px;
@@ -83,15 +90,15 @@
 
 .rack__card {
   position: absolute;
-  width: 41%;
-  min-width: 64px;
+  width: 46%;
+  min-width: 60px;
   height: 40px;
   border: 0;
   text-align: left;
   cursor: pointer;
   font: inherit;
   padding: 6px 7px;
-  transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), left 0.35s var(--ease-out);
   will-change: top;
 }
 .rack__card:hover,
@@ -135,8 +142,8 @@
 
 .rack__ghost {
   position: absolute;
-  width: 41%;
-  min-width: 64px;
+  width: 46%;
+  min-width: 60px;
   height: 40px;
   opacity: 0.5;
   pointer-events: none;
@@ -227,7 +234,7 @@
   position: absolute;
   inset: 4px auto 4px 4px;
   border-radius: 4px;
-  background: repeating-linear-gradient(90deg, var(--red) 0 6px, var(--red-ink) 6px 8px);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, var(--rail-2) 6px 8px);
   max-width: calc(100% - 8px);
 }
 .crank__tick {
@@ -264,4 +271,23 @@
   margin-left: -2px;
   border-radius: 2px;
   background: var(--ink);
+}
+
+/* phones: the decision column stays pinned in view while raters scroll under it */
+@media (max-width: 700px) {
+  .rack__col--decision {
+    position: sticky;
+    right: 0;
+    z-index: 50;
+    min-width: 112px;
+    background: var(--steel-hi);
+    box-shadow: -10px 0 14px -10px rgba(27, 29, 28, 0.35);
+    padding-left: 6px;
+  }
+  .rack__decision .big-num {
+    font-size: 2.4rem;
+  }
+  .rack__cols {
+    grid-auto-columns: minmax(150px, 1fr);
+  }
 }

@@ -453,3 +453,49 @@
 .pagehead > .row {
   max-width: 100%;
 }
+
+/* ---------- the world in every panel: titles ride on label tape ---------- */
+.plate__title {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--steel-hi);
+  padding: 5px 9px 4px;
+  border-radius: 2px;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  box-shadow: var(--lift-1);
+}
+
+/* stat bands read as the rack's dark header plate, not floating metric tiles */
+.stats {
+  background: var(--rail);
+  color: var(--steel-hi);
+  box-shadow: var(--lift-2);
+  position: relative;
+  overflow: hidden;
+}
+.stats::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.stats .stat {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.stats .label-caps {
+  color: #c9ccc5;
+}
+.stats .muted,
+.stats .xs {
+  color: #a9aea6;
+}
+.stats .stat__value.red,
+.stats .red {
+  color: #ff7183;
+}
+.stats .stat__value.green,
+.stats .green {
+  color: #8fd1b0;
+}
