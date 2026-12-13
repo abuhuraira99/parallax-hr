@@ -6,13 +6,13 @@
 
 Decision integrity for people teams. Parallax measures the managers who rate people, removes each one's rating habits, and leaves the final call to a person.
 
-Live demo: https://parallax-hr.iamabuhuraira7.workers.dev
+Live demo: https://parallax-hr.pages.dev
 
-[![Live demo](https://img.shields.io/badge/live%20demo-parallax--hr-d7263d?style=flat-square)](https://parallax-hr.iamabuhuraira7.workers.dev)
+[![Live demo](https://img.shields.io/badge/live%20demo-parallax--hr-d7263d?style=flat-square)](https://parallax-hr.pages.dev)
 ![React](https://img.shields.io/badge/React-19-1b1d1c?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-1b1d1c?style=flat-square&logo=typescript)
 ![Vite](https://img.shields.io/badge/Vite-8-1b1d1c?style=flat-square&logo=vite)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-1b1d1c?style=flat-square&logo=cloudflare)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-1b1d1c?style=flat-square&logo=cloudflare)
 ![License](https://img.shields.io/badge/license-MIT-1b1d1c?style=flat-square)
 
 <img src="docs/screenshots/01-landing.jpg" alt="Parallax landing page with the calibration rack" width="100%" />
@@ -96,11 +96,11 @@ flowchart LR
     Engine -->|fingerprints, calibration,<br/>drift, pay, gaps, simulation| UI
   end
   Seed[Seeded demo company<br/>deterministic PRNG] -->|first load or reset| Store
-  GitHub[(GitHub repo)] -->|push to main| CF[Cloudflare Workers Builds]
+  GitHub[(GitHub repo)] -->|push to main| CF[Cloudflare Pages]
   CF -->|static assets + SPA fallback| Browser
 ```
 
-The app is a single-page React app served as static assets by a Cloudflare Worker. The demo data lives in the browser behind a small repository layer (`src/data/store.tsx`). That keeps the live demo free of server failure points, lets anyone reset it in one click, and means a D1 or KV backed API could replace the store later without touching a screen.
+The app is a single-page React app served as static files by Cloudflare Pages. The demo data lives in the browser behind a small repository layer (`src/data/store.tsx`). That keeps the live demo free of server failure points, lets anyone reset it in one click, and means a D1 or KV backed API could replace the store later without touching a screen.
 
 ### A decision's path through the system
 
@@ -147,7 +147,7 @@ Other planted stories: a 16.7% gender pay gap among account executives, two peop
 | Type | Big Shoulders Display, Archivo, Kalam (self-hosted via Fontsource) | Rack labels, interface text, marker handwriting |
 | Icons | Lucide | One consistent stroke set |
 | State | `useSyncExternalStore` store persisted to localStorage | No backend needed for the demo; resettable |
-| Hosting | Cloudflare Workers static assets with Workers Builds | Global edge, SPA routing, deploys from GitHub on every push |
+| Hosting | Cloudflare Pages | Global edge, SPA routing, deploys from GitHub on every push |
 
 ## Design
 
@@ -175,7 +175,7 @@ Sign in from the login page by choosing a role card. The demo password is `paral
 
 ### Deploying
 
-The repo is connected to Cloudflare Workers Builds. Every push to `main` runs `npm run build` and then `npx wrangler deploy` on Cloudflare, so the live site always matches the latest commit. Pull requests and other branches get their own preview builds. The Worker configuration in [`wrangler.jsonc`](wrangler.jsonc) serves `dist/` and falls back to `index.html` for client-side routes. Rolling back means redeploying an earlier build from the Cloudflare dashboard or reverting the commit.
+The repo is connected to Cloudflare Pages. Every push to `main` runs `npm run build` on Cloudflare (Node 22) and publishes `dist/` to https://parallax-hr.pages.dev. Other branches and pull requests get their own preview links. Pages serves `index.html` for any route it does not find as a file, so client-side routes such as `/hr/calibration` load directly. To roll back, pick an earlier deployment in the Pages dashboard or revert the commit.
 
 ## Project structure
 
@@ -203,7 +203,7 @@ src/
     candidate/          3 candidate screens
   styles/               tokens, base and component styles
 docs/screenshots/       images used in this README
-wrangler.jsonc          Cloudflare Worker config
+wrangler.jsonc          Cloudflare Pages config (output folder)
 ```
 
 ## Ethics
