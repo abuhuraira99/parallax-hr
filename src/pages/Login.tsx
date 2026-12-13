@@ -83,7 +83,7 @@ export default function Login() {
 
       <main className="login__main">
         <div className="login__copy">
-          <h1 className="display login__h1">{role ? `Sign in as ${ROLE_META[role].title.toLowerCase()}` : 'Pull your card'}</h1>
+          <h1 className="display login__h1">{role ? `Sign in as ${role === 'hr' ? 'HR admin' : ROLE_META[role].title.toLowerCase()}` : 'Pull your card'}</h1>
           <p className="login__lede">
             {role
               ? 'Each role sees the same evidence from a different angle. Pick a persona from the demo company, or switch cards.'
