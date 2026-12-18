@@ -10,32 +10,32 @@ import './hr-a.css';
 
 const EXPLAIN: Record<BiasKey, { concept: string; plain: string; tip: string }> = {
   leniency: {
-    concept: 'Leniency error (Ch 9)',
+    concept: 'Leniency error',
     plain: 'Rates almost everyone higher than the evidence and their peers do, so a strong performer looks the same as an average one.',
     tip: 'Before rating, rank the team privately from strongest to weakest. Make sure the scores follow that order and use the low end where it’s earned.',
   },
   severity: {
-    concept: 'Strictness error (Ch 9)',
+    concept: 'Strictness error',
     plain: 'Rates below what the evidence supports. The team looks weaker than it is, and good people are underpaid and under-promoted.',
     tip: 'Write one critical incident that supports each score below 3. If you can’t find one, the score is probably too low.',
   },
   central: {
-    concept: 'Central tendency (Ch 7, Ch 9)',
+    concept: 'Central tendency error',
     plain: 'Puts nearly everyone in the middle of the scale, so the best and weakest people can’t be told apart.',
     tip: 'Use the BARS anchors: read what a 1 and a 5 look like for each dimension, then ask which description each person is closest to.',
   },
   halo: {
-    concept: 'Halo / horn effect (Ch 7, Ch 9)',
+    concept: 'Halo / horn effect',
     plain: 'One overall impression sets every dimension. Quality, delivery and collaboration all get the same number.',
     tip: 'Score one dimension for the whole team before moving to the next, instead of one person at a time.',
   },
   recency: {
-    concept: 'Recency error (Ch 9)',
+    concept: 'Recency error',
     plain: 'Scores follow the last month more than the whole cycle. A bad November erases a strong summer.',
     tip: 'Open the evidence ledger and read the year in order before you rate. Log incidents as they happen, not at review time.',
   },
   affinity: {
-    concept: 'Similar-to-me / affinity bias (Ch 7)',
+    concept: 'Similar-to-me / affinity bias',
     plain: 'Rates people with the same background (here, the same university) higher than others with similar evidence.',
     tip: 'Rate from the ledger with names hidden first, then compare with your gut score. Ask a second rater to review the gap.',
   },

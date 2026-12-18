@@ -138,7 +138,7 @@ export default function Growth() {
           </div>
         )}
         <p className="xs muted" style={{ marginTop: 'var(--s3)' }}>
-          Internal openings are posted here before they go outside (Chapter 5). Your manager isn't told until you're shortlisted.
+          Internal openings are posted here before they go outside. Your manager isn't told until you're shortlisted.
         </p>
       </Plate>
     </div>

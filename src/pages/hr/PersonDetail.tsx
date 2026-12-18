@@ -64,7 +64,7 @@ export default function PersonDetail() {
 
       <div className="hb-split">
         <div className="stack">
-          <Plate title="Job DNA" action={<span className="tag">Ch 4</span>}>
+          <Plate title="Job DNA" action={<span className="tag">Job analysis</span>}>
             <div className="g2">
               <div>
                 <div className="label-caps">Job description: duties</div>

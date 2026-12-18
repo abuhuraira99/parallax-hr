@@ -66,7 +66,7 @@ export default function Calibration() {
     setErr('');
   };
 
-  // Forced distribution comparison (Ch 9), over the teams of the six fingerprinted raters.
+  // Forced distribution comparison, over the teams of the six fingerprinted raters.
   const teamCals = cals.filter((c) => fps.some((f) => f.raterId === c.raterId));
   const forcedRaw = forcedDistribution(teamCals.map((c) => ({ id: c.rateeId, score: c.raw })));
   const bottomRaw = forcedRaw.filter((f) => f.tier === 'Bottom 10%').map((f) => f.id);
@@ -143,7 +143,7 @@ export default function Calibration() {
           )}
         </Plate>
 
-        <Plate title="What a forced bell curve would do" action={<span className="tag">Ch 9</span>}>
+        <Plate title="What a forced bell curve would do" action={<span className="tag">Forced distribution</span>}>
           <p className="small muted" style={{ marginBottom: 'var(--s3)' }}>
             Forced distribution puts the bottom 10% in a fixed bucket. Run it on raw scores and on calibrated scores, and see who
             lands at the bottom in each case.

@@ -12,7 +12,7 @@ export const job = (db: DB, id: string) => db.jobs.find((j) => j.id === id)!;
 export const reportsOf = (db: DB, managerId: string) => db.people.filter((p) => p.managerId === managerId);
 export const managers = (db: DB) => db.people.filter((p) => p.isManager && p.managerId);
 
-// ---------------- Evidence (Ch 9, critical incident method) ----------------
+// ---------------- Evidence (critical incident method) ----------------
 
 export interface Evidence {
   pos: number;
@@ -51,7 +51,7 @@ export function reference(db: DB, personId: string) {
   return peerMean === null ? ev : 0.5 * peerMean + 0.5 * ev;
 }
 
-// ---------------- Rater fingerprint (Ch 7 + Ch 9 rater errors) ----------------
+// ---------------- Rater fingerprint (rater errors) ----------------
 
 export type BiasKey = 'leniency' | 'severity' | 'central' | 'halo' | 'recency' | 'affinity';
 
@@ -251,7 +251,7 @@ export function payEquity(db: DB): PayRow[] {
     .filter((r) => r.n >= 2);
 }
 
-// ---------------- Skill gaps (Ch 4 spec x Ch 8 training needs analysis) ----------------
+// ---------------- Skill gaps (job specification x training needs analysis) ----------------
 
 export function gaps(db: DB, p: Person, jobId = p.jobId) {
   const spec = job(db, jobId).spec;
@@ -295,7 +295,7 @@ export function courseImpact(db: DB, courseId: string) {
   };
 }
 
-// ---------------- Blind panel (Ch 7) ----------------
+// ---------------- Blind panel (structured interviews) ----------------
 
 export function panel(db: DB, c: Candidate) {
   const kit = db.kits.find((k) => k.jobId === c.jobId)!;
@@ -326,7 +326,7 @@ export function reminders(db: DB) {
   return out.filter((r) => r.days <= 75).sort((a, b) => a.days - b.days);
 }
 
-// ---------------- Forced distribution vs calibration (Ch 9) ----------------
+// ---------------- Forced distribution vs calibration ----------------
 
 export function forcedDistribution(values: { id: string; score: number }[]) {
   // 20 / 70 / 10 bell curve as used in forced-distribution systems.
@@ -337,7 +337,7 @@ export function forcedDistribution(values: { id: string; score: number }[]) {
   return sorted.map((v, i) => ({ id: v.id, tier: i < top ? 'Top 20%' : i >= n - bottom ? 'Bottom 10%' : 'Middle 70%' }));
 }
 
-// ---------------- Org twin simulator (Ch 5 planning) ----------------
+// ---------------- Org twin simulator (workforce planning) ----------------
 
 export interface SimInput {
   method: 'raw' | 'forced' | 'calibrated';

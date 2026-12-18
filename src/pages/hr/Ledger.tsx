@@ -69,7 +69,7 @@ export default function Ledger() {
     <div className="page">
       <PageHead
         title="Evidence ledger"
-        lede="The critical incident method from Chapter 9, kept all year. Specific things people did, written down when they happened, so the appraisal isn’t built from the last few weeks."
+        lede="The critical incident method, kept all year. Specific things people did, written down when they happened, so the appraisal isn’t built from the last few weeks."
       />
 
       <div className="lg-filters plate">

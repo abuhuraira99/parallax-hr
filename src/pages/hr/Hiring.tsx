@@ -32,7 +32,7 @@ export default function Hiring() {
     <div className="page">
       <PageHead
         title="Blind panel"
-        lede="Structured interviews from Chapter 7: the same questions in the same order, scored against written anchors, by panelists who score alone before they talk. Names stay hidden until the scores are in."
+        lede="Structured interviews: the same questions in the same order, scored against written anchors, by panelists who score alone before they talk. Names stay hidden until the scores are in."
         actions={
           <button type="button" className={`btn ${blind ? 'btn--ink' : ''}`} onClick={() => setBlind((b) => !b)} aria-pressed={blind}>
             {blind ? <EyeOff size={16} /> : <Eye size={16} />} Blind mode {blind ? 'on' : 'off'}

@@ -120,7 +120,7 @@ export default function Landing() {
           </h2>
           <p className="lp-section__lede">
             Parallax compares each manager’s scores with the evidence ledger and with peer ratings of the same people. The gap has a
-            shape, and the shape has a name you’ve seen in Chapter 9: leniency, strictness, central tendency, halo, recency, affinity.
+            shape, and every shape has a name HR teams know well: leniency, strictness, central tendency, halo, recency, affinity.
           </p>
         </div>
         <div className="lp-prints">
@@ -156,14 +156,14 @@ export default function Landing() {
           <h2 id="ba-title" className="display lp-h2">
             What used to happen on paper
           </h2>
-          <p className="lp-section__lede">One evidence graph runs underneath the whole employee lifecycle. Each module fixes one problem from the course.</p>
+          <p className="lp-section__lede">One evidence graph runs underneath the whole employee lifecycle. Each module fixes one long-standing HR problem.</p>
         </div>
         <div className="lp-ledger" role="table" aria-label="Traditional HRM compared with Parallax">
           <div className="lp-ledger__row lp-ledger__row--head" role="row">
             <span role="columnheader">Module</span>
             <span role="columnheader">The paper way</span>
             <span role="columnheader">With Parallax</span>
-            <span role="columnheader">Chapter</span>
+            <span role="columnheader">HR practice</span>
           </div>
           {MODULES.map((m) => (
             <div key={m.name} className="lp-ledger__row" role="row">
@@ -267,7 +267,7 @@ export default function Landing() {
         </div>
         <div className="lp-foot__meta xs">
           <span>
-            <BookOpen size={13} /> Semester project, Human Resource Management, BS Software Engineering (7th semester). Built on Dessler, <i>Human Resource Management</i>, 15th ed.
+            <BookOpen size={13} /> Built on established HR practice: job analysis, structured interviewing, performance appraisal and training evaluation.
           </span>
           <span>Northwind Loom and everyone in it are fictional. No real employee data is used.</span>
         </div>
@@ -288,14 +288,14 @@ export function BrandMark({ size = 26 }: { size?: number }) {
 }
 
 const MODULES = [
-  { name: 'Job DNA', stock: 'stock-people', before: 'Job descriptions copied from the last posting; nobody checks the spec.', after: 'Each job is a skill vector. Hiring, training and internal moves all read from it.', ch: 'Ch 4 Job analysis' },
-  { name: 'Blind panel', stock: 'stock-cand', before: 'Unstructured chats. First impressions, halo and similar-to-me decide.', after: 'Same questions in the same order, BARS anchors, names hidden, scores locked before the panel talks.', ch: 'Ch 7 Interviewing' },
-  { name: 'Evidence ledger', stock: 'stock-ops', before: 'The manager remembers the last month at appraisal time.', after: 'Critical incidents logged all year; a coverage strip shows if the evidence is lopsided.', ch: 'Ch 9 Appraisal' },
-  { name: 'Calibration room', stock: 'stock-sales', before: 'A committee argues until the loudest manager wins, or HR forces a bell curve.', after: 'Each rater’s fingerprint corrects their scores. Moves are previewed as ghost cards and signed by HR.', ch: 'Ch 9 Rater errors' },
-  { name: 'Gap compass', stock: 'stock-eng', before: 'Same training for everyone; evaluation stops at “did you like the trainer?”', after: 'Training needs come from skill gaps; ADDIE stages tracked; impact measured at reaction, learning and behaviour.', ch: 'Ch 8 Training' },
+  { name: 'Job DNA', stock: 'stock-people', before: 'Job descriptions copied from the last posting; nobody checks the spec.', after: 'Each job is a skill vector. Hiring, training and internal moves all read from it.', ch: 'Job analysis' },
+  { name: 'Blind panel', stock: 'stock-cand', before: 'Unstructured chats. First impressions, halo and similar-to-me decide.', after: 'Same questions in the same order, BARS anchors, names hidden, scores locked before the panel talks.', ch: 'Structured interviewing' },
+  { name: 'Evidence ledger', stock: 'stock-ops', before: 'The manager remembers the last month at appraisal time.', after: 'Critical incidents logged all year; a coverage strip shows if the evidence is lopsided.', ch: 'Critical incident method' },
+  { name: 'Calibration room', stock: 'stock-sales', before: 'A committee argues until the loudest manager wins, or HR forces a bell curve.', after: 'Each rater’s fingerprint corrects their scores. Moves are previewed as ghost cards and signed by HR.', ch: 'Rater error correction' },
+  { name: 'Gap compass', stock: 'stock-eng', before: 'Same training for everyone; evaluation stops at “did you like the trainer?”', after: 'Training needs come from skill gaps; ADDIE stages tracked; impact measured at reaction, learning and behaviour.', ch: 'Training needs analysis' },
   { name: 'Drift radar', stock: 'stock-design', before: 'HR learns why someone left in the exit interview.', after: 'Explainable early-warning factors months ahead, with a stay conversation to log.', ch: 'Retention' },
-  { name: 'Org twin', stock: 'stock-finance', before: 'Headcount and raise plans built in Excel with no view of the side effects.', after: 'Simulate calibration vs forced distribution, raise budget and training before committing.', ch: 'Ch 5 Planning' },
-  { name: 'Glass box', stock: 'stock-people', before: 'Decisions live in email threads; nobody can say why.', after: 'Every suggestion, acceptance and override is logged with a name and a reason.', ch: 'Ch 1 Ethics' },
+  { name: 'Org twin', stock: 'stock-finance', before: 'Headcount and raise plans built in Excel with no view of the side effects.', after: 'Simulate calibration vs forced distribution, raise budget and training before committing.', ch: 'Workforce planning' },
+  { name: 'Glass box', stock: 'stock-people', before: 'Decisions live in email threads; nobody can say why.', after: 'Every suggestion, acceptance and override is logged with a name and a reason.', ch: 'Ethics and accountability' },
 ];
 
 const ROLES = [

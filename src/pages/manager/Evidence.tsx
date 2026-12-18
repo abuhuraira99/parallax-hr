@@ -45,7 +45,7 @@ export default function Evidence() {
     <div className="rp">
       <PageHead
         title="Log evidence"
-        lede="Write down what happened, when it happened. This is the critical incident method from Chapter 9, kept all year so the appraisal isn't built from last month's memory."
+        lede="Write down what happened, when it happened. This is the critical incident method, kept all year so the appraisal isn't built from last month's memory."
       />
       <div className="g-main">
         <Plate title="Team ledger" action={<Seg label="Filter by person" value={filter} onChange={setFilter} options={[{ value: 'all', label: 'Everyone' }, ...team.map((p) => ({ value: p.id, label: p.name.split(' ')[0] }))]} />}>

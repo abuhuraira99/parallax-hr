@@ -47,7 +47,7 @@ export default function Training() {
     <div className="page">
       <PageHead
         title="Gap compass"
-        lede="Training needs analysis from Chapter 8. Every job spec is a list of required skill levels, so the gap between a person and their job is a number. Programmes follow ADDIE, and they’re judged on behaviour change, not on whether people liked the trainer."
+        lede="Training needs analysis. Every job spec is a list of required skill levels, so the gap between a person and their job is a number. Programmes follow ADDIE, and they’re judged on behaviour change, not on whether people liked the trainer."
       />
 
       <div className="g-main">

@@ -21,7 +21,7 @@ export interface Skill {
   family: 'craft' | 'people' | 'business';
 }
 
-/** Chapter 4: a job is defined by its description (duties) and its specification (required skills). */
+/** Job analysis: a job is defined by its description (duties) and its specification (required skills). */
 export interface Job {
   id: string;
   title: string;
@@ -31,7 +31,7 @@ export interface Job {
   spec: Record<string, number>; // job specification: skillId -> required level 1..5
   education: string;
   payBand: [number, number]; // monthly PKR
-  open?: boolean; // currently has an opening (internal mobility, Ch 5)
+  open?: boolean; // currently has an opening (internal mobility)
 }
 
 export interface Cert {
@@ -74,7 +74,7 @@ export interface Rating {
   dims: Record<DimId, number>; // 1..5
 }
 
-/** Chapter 9: critical incident method, captured all year as an evidence ledger. */
+/** Critical incident method, captured all year as an evidence ledger. */
 export interface Incident {
   id: string;
   personId: string;
@@ -89,7 +89,7 @@ export interface Incident {
 
 export type QuestionKind = 'knowledge' | 'behavioral' | 'situational' | 'willingness';
 
-/** Chapter 7: structured interview with behaviourally anchored rating scales (BARS). */
+/** Structured interview with behaviourally anchored rating scales (BARS). */
 export interface KitQuestion {
   id: string;
   kind: QuestionKind;
@@ -136,7 +136,7 @@ export type TrainingMethod =
 
 export type AddieStage = 'analyze' | 'design' | 'develop' | 'implement' | 'evaluate';
 
-/** Chapter 8: ADDIE programmes built from skill gaps. */
+/** ADDIE programmes built from skill gaps. */
 export interface Course {
   id: string;
   title: string;

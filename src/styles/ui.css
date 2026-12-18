@@ -232,6 +232,9 @@
 .marker-ring {
   position: absolute;
   inset: -5px -7px;
+  /* svg is a replaced element: size it explicitly or it falls back to 300x150 */
+  width: calc(100% + 14px);
+  height: calc(100% + 10px);
   pointer-events: none;
   color: var(--red);
 }

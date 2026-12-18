@@ -129,7 +129,7 @@ export default function Twin() {
               <input type="checkbox" checked={s.hiringFreeze} onChange={(e) => set('hiringFreeze', e.target.checked)} />
             </label>
             <p className="xs muted">
-              Forced curve adds a morale cost: it ranks colleagues against each other (Ch 9). Calibration removes rater habits instead.
+              Forced curve adds a morale cost: it ranks colleagues against each other. Calibration removes rater habits instead.
             </p>
           </div>
         </Plate>

@@ -26,7 +26,7 @@ export default function Interviews() {
     <div className="rp">
       <PageHead
         title="Interviews"
-        lede="Structured and blind, as Chapter 7 recommends: the same questions in the same order, a written anchor for each score, and every answer scored right away. You see the panel's scores only after you've sent yours."
+        lede="Structured and blind: the same questions in the same order, a written anchor for each score, and every answer scored right away. You see the panel's scores only after you've sent yours."
       />
       <div className="g-main rp-ivgrid">
         <Plate title="Your panels">

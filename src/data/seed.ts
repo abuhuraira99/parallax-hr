@@ -454,7 +454,7 @@ for (const s of roster) {
     for (const d of DIMS) pd[d] = r1to5(t[d] + gauss() * 0.6);
     ratings.push({ id: `r${++rSeq}`, raterId: peer.id, rateeId: s.id, source: 'peer', cycle: CYCLE, date: '2026-12-02', dims: pd });
   }
-  // Self rating: everybody is a little optimistic (Ch 9).
+  // Self rating: everybody is a little optimistic.
   const sd = {} as Record<DimId, number>;
   for (const d of DIMS) sd[d] = r1to5(t[d] + 0.45 + gauss() * 0.4);
   ratings.push({ id: `r${++rSeq}`, raterId: s.id, rateeId: s.id, source: 'self', cycle: CYCLE, date: '2026-11-30', dims: sd });
